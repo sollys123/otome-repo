@@ -2163,6 +2163,249 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
 }
 
 </style>
+
+  <style id="impressionViewStyle">
+    /* V27：前后印象页改为安静、规整的普通三列表格。 */
+    .impression-row-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid color-mix(in srgb, var(--line) 82%, white);
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--paper) 92%, var(--soft));
+    }
+    .impression-row-tools[hidden] { display: none !important; }
+    .impression-row-count {
+      min-width: 44px;
+      padding: 0 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 900;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .impression-row-tool {
+      width: 28px;
+      height: 27px;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--primary-strong);
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .impression-row-tool:hover { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+    .impression-row-tool:disabled { opacity: .32; cursor: default; background: transparent; }
+
+    .impression-repo-page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      transform-origin: top left;
+      overflow: hidden;
+      padding: 25px 28px 24px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 16px 38px color-mix(in srgb, var(--primary-strong) 7%, transparent);
+      display: flex;
+      flex-direction: column;
+    }
+    .impression-repo-page::before,
+    .impression-repo-page::after { display: none; }
+
+    .impression-header {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 0 2px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .impression-title-wrap {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .impression-title-wrap .eyebrow { display: none; }
+    .impression-title {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--primary-strong);
+      font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "PingFang SC", sans-serif;
+      font-size: 36px;
+      line-height: 1.08;
+      font-weight: 950;
+      letter-spacing: -.01em;
+      text-shadow: none;
+      text-align: center;
+    }
+    .impression-title::placeholder { color: color-mix(in srgb, var(--primary) 42%, white); }
+    .impression-meta { display: none !important; }
+    .impression-meta-label { display: none; }
+    .impression-subject { display: none !important; }
+    .impression-subject::placeholder { color: color-mix(in srgb, var(--muted) 65%, transparent); }
+
+    .impression-table {
+      min-height: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-top: 16px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper);
+    }
+    .impression-table-head {
+      flex: 0 0 46px;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      margin: 0;
+      background: color-mix(in srgb, var(--primary) 11%, var(--paper));
+    }
+    .impression-head-cell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      color: var(--primary-strong);
+      background: transparent;
+      font-size: 16px;
+      font-weight: 950;
+      letter-spacing: .04em;
+      box-shadow: none;
+    }
+    .impression-head-cell:not(:last-child) { border-right: 1px solid var(--line); }
+    .impression-head-cell span { display: none; }
+    .impression-head-cell.before,
+    .impression-head-cell.after,
+    .impression-head-cell.character { border-top: 0; }
+
+    .impression-rows {
+      min-height: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .impression-row {
+      min-height: 0;
+      flex: 1 1 0;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+    }
+    .impression-character-cell,
+    .impression-text-cell {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--paper);
+      box-shadow: none;
+    }
+    .impression-row > :not(:last-child) { border-right: 1px solid var(--line); }
+    .impression-character-cell { background: color-mix(in srgb, var(--soft) 13%, var(--paper)); }
+    .impression-character-cell .image-tile {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .impression-character-cell .image-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 4%;
+    }
+    .impression-character-cell .image-empty {
+      padding: 9px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--soft) 24%, var(--paper));
+    }
+    .impression-character-cell .image-plus { font-size: 27px; color: var(--primary-strong); }
+    .impression-character-cell .image-hint { font-size: 10px; }
+    .impression-row-index { display: none; }
+
+    .impression-text-cell.before,
+    .impression-text-cell.after { background: var(--paper); }
+    .impression-text-cell::before { display: none; }
+    .impression-text {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      padding: 12px 15px;
+      border: 0;
+      outline: 0;
+      resize: none;
+      overflow: hidden;
+      background: transparent;
+      color: var(--ink);
+      font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "PingFang SC", sans-serif;
+      font-size: 30px;
+      line-height: 1.38;
+      font-weight: 760;
+      text-align: left;
+    }
+    .impression-text::placeholder { color: color-mix(in srgb, var(--muted) 34%, transparent); }
+    .impression-footer { display: none; }
+
+    body[data-color-style="dark"] .impression-row-tools {
+      background: color-mix(in srgb, var(--soft) 76%, var(--paper));
+      border-color: var(--line);
+    }
+    body[data-color-style="dark"] .impression-repo-page,
+    body[data-color-style="dark"] .impression-table,
+    body[data-color-style="dark"] .impression-character-cell,
+    body[data-color-style="dark"] .impression-text-cell.before,
+    body[data-color-style="dark"] .impression-text-cell.after {
+      background: var(--paper);
+      border-color: var(--line);
+    }
+    body[data-color-style="dark"] .impression-table-head {
+      background: color-mix(in srgb, var(--primary) 13%, var(--paper));
+    }
+    body[data-color-style="dark"] .impression-character-cell .image-empty {
+      background: color-mix(in srgb, var(--soft) 42%, var(--paper));
+    }
+
+    body.screenshot-mode .impression-repo-page { pointer-events: none; box-shadow: none; }
+    @media print {
+      .impression-repo-page { transform: none !important; box-shadow: none; }
+    }
+    @media (max-width: 700px) {
+      .impression-row-tools { order: 4; }
+      .impression-row-tool { width: 27px; height: 25px; }
+    }
+  </style>
 </head>
 <body>
   <main class="app">
@@ -2179,8 +2422,14 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       </div>
       <div class="page-switch" id="pageSwitch" role="group" aria-label="选择 REPO 页面">
         <button class="page-switch-btn active" type="button" data-repo-page="full" aria-pressed="true">完整页</button>
+        <button class="page-switch-btn" type="button" data-repo-page="impression" aria-pressed="false">前后印象</button>
         <div id="longPageButtons" class="long-page-buttons"></div>
         <button class="page-add-btn" id="addLongPageBtn" type="button" title="增加新的长评页面">＋长评页</button>
+      </div>
+      <div class="impression-row-tools" id="impressionRowTools" aria-label="调整角色行数" hidden>
+        <span class="impression-row-count" id="impressionRowCount">5 行</span>
+        <button class="impression-row-tool" id="removeImpressionRowBtn" type="button" title="减少一行" aria-label="减少一行">−</button>
+        <button class="impression-row-tool" id="addImpressionRowBtn" type="button" title="增加一行" aria-label="增加一行">＋</button>
       </div>
       <div class="toolbar-group">
         <button class="tool-btn" id="archiveBtn" type="button">存档<span class="archive-count" id="archiveCount">0</span></button>
@@ -2336,6 +2585,23 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
               <div class="repo-note-title">感想</div>
               <textarea class="repo-text persist auto-fit-text" id="repoText" data-key="repoText" data-max-font="18" data-min-font="4.5" data-line-height="1.42" aria-label="感想"></textarea>
             </section>
+          </section>
+        </article>
+
+        <article id="impressionRepoCard" class="repo-page impression-repo-page" data-page-id="impression" hidden>
+          <header class="impression-header">
+            <div class="impression-title-wrap">
+              <input class="impression-title persist" id="impressionTitle" data-key="impressionTitle" value="作品名前后印象表" placeholder="作品名前后印象表" aria-label="角色前后印象页标题">
+            </div>
+            <input type="hidden" class="impression-subject persist" id="impressionSubject" data-key="impressionSubject" aria-hidden="true" tabindex="-1">
+          </header>
+          <section class="impression-table" aria-label="角色前后印象表">
+            <div class="impression-table-head" aria-hidden="true">
+              <div class="impression-head-cell character">角色</div>
+              <div class="impression-head-cell before">BEFORE</div>
+              <div class="impression-head-cell after">AFTER</div>
+            </div>
+            <div class="impression-rows" id="impressionRows" style="--impression-row-count:5"></div>
           </section>
         </article>
         <article id="longRepoCard" class="repo-page long-repo-page" data-page-id="long-1" hidden>
@@ -2521,7 +2787,7 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       const THEME_RECENTS_KEY = 'otomeRepoMaker.themeRecents.v1';
       const REPO_PAGE_KEY = 'otomeRepoMaker.activePage.v1';
       const COLOR_STYLE_KEY = 'otomeRepoMaker.colorStyle.v1';
-      const BACKUP_VERSION = 2;
+      const BACKUP_VERSION = 3;
 
       const editorialPalettes = [
         { id:'mintLavender', name:'薄荷紫雾', swatch:'#8D79A7', vars:{ pageBg1:'#F5F2FA',pageBg2:'#DCDCEC',paper:'#EDE4F4',ink:'#6B6475',muted:'#8F8799',primary:'#8D79A7',primaryStrong:'#8D79A7',secondary:'#DCDCEC',accent:'#B8D9C9',line:'#C6BED7',soft:'#DCDCEC',shadow:'rgba(79,71,91,.08)' } },
@@ -3056,6 +3322,10 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         tastePlot: { img:'tastePlotImg', kind:'character', title:'选择“剧情”人物头像' },
         tasteDynamic: { img:'tasteDynamicImg', kind:'character', title:'选择“关系性”人物头像' }
       };
+      const STATIC_IMAGE_TARGET_KEYS = Object.keys(imageTargets);
+      const IMPRESSION_MIN_ROWS = 1;
+      const IMPRESSION_MAX_ROWS = 10;
+      const IMPRESSION_DEFAULT_ROWS = 5;
 
       let currentTarget = 'cover';
       let toastTimer;
@@ -3070,17 +3340,47 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       let cropDrag = null;
       let lastSavedAt = Date.now();
       let activeRepoPage = 'full';
-      const emptyImages = () => ({ cover:'', favorite:'', tasteBlind:'', tasteLooks:'', tasteVoice:'', tastePersonality:'', tastePlot:'', tasteDynamic:'' });
+      const emptyImages = () => Object.fromEntries(STATIC_IMAGE_TARGET_KEYS.map(target => [target, '']));
       function defaultImageTransform(target) { return target === 'cover' ? {x:50,y:50,scale:1} : {x:50,y:4,scale:1}; }
-      function emptyImageTransforms() { return Object.fromEntries(Object.keys(imageTargets).map(target => [target, defaultImageTransform(target)])); }
+      function emptyImageTransforms() { return Object.fromEntries(STATIC_IMAGE_TARGET_KEYS.map(target => [target, defaultImageTransform(target)])); }
+      function createImpressionRowId(seed='') {
+        const clean = String(seed || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+        if (clean) return clean;
+        return `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+      }
+      function impressionTarget(rowId) { return `impression-${rowId}`; }
+      function defaultImpressionRows(count=IMPRESSION_DEFAULT_ROWS) {
+        return Array.from({length:Math.max(IMPRESSION_MIN_ROWS, Math.min(IMPRESSION_MAX_ROWS, Number(count) || IMPRESSION_DEFAULT_ROWS))}, (_, index) => ({
+          id:`row-${index + 1}`, before:'', after:'', image:'', transform:defaultImageTransform(`impression-row-${index + 1}`)
+        }));
+      }
       let state = {
         palette:'mintLavender', completion:'yes', platform:'', language:'',
         ratings:Object.fromEntries(ratingNames.map(name => [name, 0])),
-        images:emptyImages(), imageTransforms:emptyImageTransforms()
+        images:emptyImages(), imageTransforms:emptyImageTransforms(), impressionRows:defaultImpressionRows()
       };
 
       const $ = (selector, root=document) => root.querySelector(selector);
       const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+
+      function isDefaultImpressionTitle(value='') {
+        return ['','角色前后印象','角色前后印象表','前后印象表','作品名前后印象表'].includes(String(value || '').trim());
+      }
+
+      function suggestedImpressionTitle() {
+        const subject = $('#impressionSubject')?.value?.trim() || '';
+        const gameName = $('#gameName')?.value?.trim() || '';
+        const base = subject || gameName;
+        return `${base || '作品名'}前后印象表`;
+      }
+
+      function normalizeImpressionTitle(force=false) {
+        const titleField = $('#impressionTitle');
+        if (!titleField) return;
+        if (force || isDefaultImpressionTitle(titleField.value)) {
+          titleField.value = suggestedImpressionTitle();
+        }
+      }
 
       function showToast(message) {
         const toast = $('#toast');
@@ -3092,7 +3392,169 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
 
       function longRepoPages() { return $$('.long-repo-page'); }
 
+
+      function normalizeImpressionRows(rows=[], images={}, transforms={}) {
+        const source = Array.isArray(rows) && rows.length ? rows.slice(0, IMPRESSION_MAX_ROWS) : defaultImpressionRows();
+        const used = new Set();
+        return source.map((raw, index) => {
+          let id = createImpressionRowId(raw?.id || `row-${index + 1}`);
+          while (used.has(id)) id = createImpressionRowId(`${id}-${index + 1}`);
+          used.add(id);
+          const target = impressionTarget(id);
+          return {
+            id,
+            before:String(raw?.before ?? ''),
+            after:String(raw?.after ?? ''),
+            image:String(raw?.image ?? images?.[target] ?? ''),
+            transform:normalizeTransform(target, raw?.transform || transforms?.[target])
+          };
+        });
+      }
+
+      function clearDynamicImageTargets() {
+        Object.keys(imageTargets).forEach(target => {
+          if (!STATIC_IMAGE_TARGET_KEYS.includes(target)) delete imageTargets[target];
+        });
+      }
+
+      function registerImpressionTarget(row, index) {
+        const target = impressionTarget(row.id);
+        imageTargets[target] = {
+          img:`impressionImg-${row.id}`,
+          kind:'character',
+          title:`选择第 ${index + 1} 位角色图片`
+        };
+        return target;
+      }
+
+      function collectImpressionRows() {
+        const host = $('#impressionRows');
+        if (!host) return normalizeImpressionRows(state.impressionRows || []);
+        const rows = $$('.impression-row', host).map(row => {
+          const id = row.dataset.rowId;
+          const target = impressionTarget(id);
+          return {
+            id,
+            before:row.querySelector('.impression-text.before')?.value || '',
+            after:row.querySelector('.impression-text.after')?.value || '',
+            image:state.images?.[target] || '',
+            transform:normalizeTransform(target, state.imageTransforms?.[target])
+          };
+        });
+        return normalizeImpressionRows(rows, state.images, state.imageTransforms);
+      }
+
+      function bindImagePickers(root=document) {
+        root.querySelectorAll('.image-picker').forEach(tile => {
+          if (tile.dataset.imagePickerBound) return;
+          tile.dataset.imagePickerBound = '1';
+          const open = () => openImageModal(tile.dataset.target);
+          tile.addEventListener('click', open);
+          tile.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+          });
+        });
+      }
+
+      function bindImpressionRowInputs(root=document) {
+        root.querySelectorAll('.impression-text').forEach(textarea => {
+          if (textarea.dataset.impressionBound) return;
+          textarea.dataset.impressionBound = '1';
+          textarea.addEventListener('input', () => {
+            autoFitTextArea(textarea);
+            state.impressionRows = collectImpressionRows();
+            saveState();
+          });
+        });
+      }
+
+      function updateImpressionControls() {
+        const rows = $$('.impression-row', $('#impressionRows'));
+        const count = rows.length || (state.impressionRows?.length || IMPRESSION_DEFAULT_ROWS);
+        const tools = $('#impressionRowTools');
+        if (tools) tools.hidden = activeRepoPage !== 'impression';
+        if ($('#impressionRowCount')) $('#impressionRowCount').textContent = `${count} 行`;
+        if ($('#removeImpressionRowBtn')) $('#removeImpressionRowBtn').disabled = count <= IMPRESSION_MIN_ROWS;
+        if ($('#addImpressionRowBtn')) $('#addImpressionRowBtn').disabled = count >= IMPRESSION_MAX_ROWS;
+        const host = $('#impressionRows');
+        if (host) host.style.setProperty('--impression-row-count', String(Math.max(1, count)));
+      }
+
+      function renderImpressionRows(rows=state.impressionRows || defaultImpressionRows()) {
+        const host = $('#impressionRows');
+        if (!host) return;
+        const normalized = normalizeImpressionRows(rows, state.images, state.imageTransforms);
+        state.impressionRows = normalized;
+        clearDynamicImageTargets();
+        Object.keys(state.images || {}).filter(key => key.startsWith('impression-')).forEach(key => delete state.images[key]);
+        Object.keys(state.imageTransforms || {}).filter(key => key.startsWith('impression-')).forEach(key => delete state.imageTransforms[key]);
+        host.innerHTML = '';
+
+        normalized.forEach((row, index) => {
+          const target = registerImpressionTarget(row, index);
+          const item = document.createElement('div');
+          item.className = 'impression-row';
+          item.dataset.rowId = row.id;
+          item.innerHTML = `
+            <div class="impression-character-cell">
+              <div class="image-tile image-picker" data-target="${target}" tabindex="0" role="button" aria-label="选择第 ${index + 1} 位角色图片">
+                <img id="impressionImg-${row.id}" alt="第 ${index + 1} 位角色">
+                <div class="image-empty"><span class="image-plus">＋</span><span class="image-hint">添加角色图</span></div>
+              </div>
+            </div>
+            <div class="impression-text-cell before">
+              <textarea class="impression-text before auto-fit-text" data-max-font="30" data-min-font="5" data-line-height="1.38" aria-label="第 ${index + 1} 位角色游玩前印象" placeholder=""></textarea>
+            </div>
+            <div class="impression-text-cell after">
+              <textarea class="impression-text after auto-fit-text" data-max-font="30" data-min-font="5" data-line-height="1.38" aria-label="第 ${index + 1} 位角色游玩后印象" placeholder=""></textarea>
+            </div>`;
+          item.querySelector('.impression-text.before').value = row.before;
+          item.querySelector('.impression-text.after').value = row.after;
+          host.appendChild(item);
+          state.images[target] = row.image || '';
+          state.imageTransforms[target] = normalizeTransform(target, row.transform);
+          setImage(target, row.image || '', '', false, false, row.transform);
+        });
+        bindImagePickers(host);
+        bindImpressionRowInputs(host);
+        updateImpressionControls();
+        requestAnimationFrame(() => $$('.impression-text', host).forEach(autoFitTextArea));
+      }
+
+      function addImpressionRow() {
+        const rows = collectImpressionRows();
+        if (rows.length >= IMPRESSION_MAX_ROWS) { showToast(`最多可放 ${IMPRESSION_MAX_ROWS} 位角色`); return; }
+        rows.push({ id:createImpressionRowId(), before:'', after:'', image:'', transform:defaultImageTransform('impression-new') });
+        state.impressionRows = rows;
+        renderImpressionRows(rows);
+        saveState();
+        showToast('已增加一行');
+      }
+
+      function removeImpressionRow() {
+        const rows = collectImpressionRows();
+        if (rows.length <= IMPRESSION_MIN_ROWS) { showToast('至少保留一行'); return; }
+        const last = rows[rows.length - 1];
+        if ((last.before.trim() || last.after.trim() || last.image) && !confirm('最后一行已有内容，仍要删除吗？')) return;
+        const target = impressionTarget(last.id);
+        closeImageModal();
+        delete state.images?.[target];
+        delete state.imageTransforms?.[target];
+        delete imageTargets[target];
+        rows.pop();
+        state.impressionRows = rows;
+        renderImpressionRows(rows);
+        saveState();
+        showToast('已减少一行');
+      }
+
       function renderPageSwitch() {
+        $$('[data-repo-page="full"], [data-repo-page="impression"]', $('#pageSwitch')).forEach(button => {
+          const active = button.dataset.repoPage === activeRepoPage;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        updateImpressionControls();
         const host = $('#longPageButtons'); if (!host) return;
         host.innerHTML = '';
         longRepoPages().forEach((card, index) => {
@@ -3169,8 +3631,10 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         if (persist) localStorage.setItem(REPO_PAGE_KEY, activeRepoPage);
         fitCanvas();
         requestAnimationFrame(() => {
-          if (activeRepoPage !== 'full') autoFitTextArea(activeCard?.querySelector('.long-repo-text'));
+          if (activeRepoPage.startsWith('long-')) autoFitTextArea(activeCard?.querySelector('.long-repo-text'));
+          if (activeRepoPage === 'impression') $$('.impression-text', activeCard).forEach(autoFitTextArea);
           updateLongRepoCount(activeCard);
+          updateImpressionControls();
         });
       }
 
@@ -3374,6 +3838,7 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
 
       function applyImageTransform(target) {
         const config = imageTargets[target];
+        if (!config) return;
         const img = document.getElementById(config.img);
         if (!img) return;
         const transform = normalizeTransform(target, state.imageTransforms?.[target]);
@@ -3386,7 +3851,9 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
 
       function setImage(target, src, name='', persist=true, resetCrop=false, preferredTransform=null) {
         const config = imageTargets[target];
+        if (!config) return;
         const img = document.getElementById(config.img);
+        if (!img) return;
         const changed = src !== (state.images?.[target] || '');
         if (!state.images) state.images = emptyImages();
         if (!state.imageTransforms) state.imageTransforms = emptyImageTransforms();
@@ -3606,10 +4073,18 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         result.platform = result.platform || '';
         result.language = result.language || '';
         result.ratings = { ...Object.fromEntries(ratingNames.map(name => [name,0])), ...(result.ratings || {}) };
-        result.images = { ...emptyImages(), ...(result.images || {}) };
-        const transforms = emptyImageTransforms();
-        Object.keys(transforms).forEach(target => transforms[target] = normalizeTransform(target, result.imageTransforms?.[target]));
-        result.imageTransforms = transforms;
+        const sourceImages = result.images || {};
+        const sourceTransforms = result.imageTransforms || {};
+        result.images = emptyImages();
+        STATIC_IMAGE_TARGET_KEYS.forEach(target => { result.images[target] = String(sourceImages[target] || ''); });
+        result.imageTransforms = emptyImageTransforms();
+        STATIC_IMAGE_TARGET_KEYS.forEach(target => { result.imageTransforms[target] = normalizeTransform(target, sourceTransforms[target]); });
+        result.impressionRows = normalizeImpressionRows(result.impressionRows, sourceImages, sourceTransforms);
+        result.impressionRows.forEach(row => {
+          const target = impressionTarget(row.id);
+          result.images[target] = row.image;
+          result.imageTransforms[target] = row.transform;
+        });
         result.fields = { ...(result.fields || {}) };
         const pageKeys = Object.keys(result.fields).map(key => key.match(/^longRepo(?:Title|PageNumber|Subject|Keywords|Text)-(\d+)$/)?.[1]).filter(Boolean).map(Number);
         result.longPageCount = Math.max(1, Number(result.longPageCount) || 1, ...(pageKeys.length ? pageKeys : [1]));
@@ -3618,6 +4093,11 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       }
 
       function makeSnapshot() {
+        const impressionRows = collectImpressionRows();
+        state.impressionRows = impressionRows;
+        const imageKeys = [...STATIC_IMAGE_TARGET_KEYS, ...impressionRows.map(row => impressionTarget(row.id))];
+        const images = Object.fromEntries(imageKeys.map(target => [target, state.images?.[target] || '']));
+        const imageTransforms = Object.fromEntries(imageKeys.map(target => [target, normalizeTransform(target, state.imageTransforms?.[target])]));
         return {
           schemaVersion:BACKUP_VERSION,
           palette:state.palette,
@@ -3625,8 +4105,9 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
           platform:state.platform,
           language:state.language,
           ratings:{ ...state.ratings },
-          images:{ ...state.images },
-          imageTransforms:JSON.parse(JSON.stringify(state.imageTransforms || emptyImageTransforms())),
+          images,
+          imageTransforms,
+          impressionRows,
           longPageCount:longRepoPages().length,
           fields:collectFields()
         };
@@ -3769,6 +4250,7 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
           card.querySelector('.long-repo-page-number').value = String(index + 1).padStart(2,'0');
         });
         Object.entries(migrated.fields || {}).forEach(([key,value]) => { const field=document.querySelector(`[data-key="${CSS.escape(key)}"]`); if(field) field.value=value??''; });
+        normalizeImpressionTitle();
         renderPageSwitch(); renderState(); fitAllAdaptiveText(); updateLongRepoCount(); saveState();
       }
 
@@ -3896,14 +4378,17 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
           const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); if(!saved) return;
           const migrated=migrateSnapshot(saved); ensureLongRepoPages(migrated.longPageCount); state={...migrated};
           Object.entries(migrated.fields||{}).forEach(([key,value])=>{const field=document.querySelector(`[data-key="${CSS.escape(key)}"]`);if(field)field.value=value??'';});
+          normalizeImpressionTitle();
           renderPageSwitch();
         } catch(error){ console.warn('读取失败',error); }
       }
 
       function renderState() {
+        renderImpressionRows(state.impressionRows || defaultImpressionRows());
         applyPalette(state.palette); setCompletion(state.completion); setChoice('platform',state.platform||''); setChoice('language',state.language||''); ratingNames.forEach(updateRating);
-        Object.entries(state.images||{}).forEach(([target,src])=>setImage(target,src,'',false,false));
+        Object.entries(state.images||{}).forEach(([target,src])=>{ if (imageTargets[target]) setImage(target,src,'',false,false); });
         Object.keys(imageTargets).forEach(applyImageTransform);
+        updateImpressionControls();
       }
 
       function clearFormWithoutConfirm() {
@@ -3914,10 +4399,11 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         $('#workTitle').value = '乙女游戏 REPO';
         $('#longRepoTitle').value = '标题';
         $('#longRepoPageNumber').value = '01';
+        normalizeImpressionTitle(true);
         state = {
           palette:'mintLavender', completion:'yes', platform:'', language:'',
           ratings:Object.fromEntries(ratingNames.map(name => [name, 0])),
-          images:emptyImages(), imageTransforms:emptyImageTransforms()
+          images:emptyImages(), imageTransforms:emptyImageTransforms(), impressionRows:defaultImpressionRows()
         };
         renderState();
         fitAllAdaptiveText();
@@ -3945,7 +4431,7 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       function syncCropPanel() {
         const src=state.images?.[currentTarget]||''; const preview=$('#cropPreviewImg'); const frame=$('#cropFrame');
         const transform=normalizeTransform(currentTarget,state.imageTransforms?.[currentTarget]);
-        const targetImage=document.getElementById(imageTargets[currentTarget].img); const targetTile=targetImage?.closest('.image-tile'); const targetRect=targetTile?.getBoundingClientRect();
+        const targetImage=document.getElementById(imageTargets[currentTarget]?.img || ''); const targetTile=targetImage?.closest('.image-tile'); const targetRect=targetTile?.getBoundingClientRect();
         if(targetRect?.width>0&&targetRect?.height>0) frame.style.aspectRatio=`${targetRect.width} / ${targetRect.height}`;
         preview.referrerPolicy='no-referrer'; preview.dataset.originalSrc=src; preview.dataset.fallbackTried='';
         preview.onerror=()=>{ const original=preview.dataset.originalSrc||''; if(/^https?:\/\//i.test(original)&&!preview.dataset.fallbackTried){ preview.dataset.fallbackTried='1'; preview.src=proxyUrls(original)[0]; } };
@@ -3971,7 +4457,9 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       }
 
       function openImageModal(target) {
-        currentTarget=target; const config=imageTargets[target]; $('#modalTitle').textContent=config.title;
+        const config=imageTargets[target];
+        if (!config) { showToast('这个图片格已经不存在'); return; }
+        currentTarget=target; $('#modalTitle').textContent=config.title;
         $('#searchInput').value=target==='cover'?$('#gameName').value:(config.name?document.getElementById(config.name).value:'');
         $('#searchResults').innerHTML='<div class="empty-results">输入关键词后开始搜索</div>'; $('#modalStatus').textContent='';
         $('#imageModal').classList.add('open'); refreshImageLibrary(); activateImageTab('search');
@@ -4656,17 +5144,14 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         bindPersistFields();
         $('#addLongPageBtn').addEventListener('click', () => addLongRepoPage(true));
         $('[data-repo-page="full"]').addEventListener('click', () => applyRepoPage('full', true));
+        $('[data-repo-page="impression"]').addEventListener('click', () => applyRepoPage('impression', true));
+        $('#addImpressionRowBtn').addEventListener('click', addImpressionRow);
+        $('#removeImpressionRowBtn').addEventListener('click', removeImpressionRow);
         $$('#completionToggle button').forEach(btn => btn.addEventListener('click', () => setCompletion(btn.dataset.value, true)));
         $$('#platformChoices .choice-pill').forEach(btn => btn.addEventListener('click', () => setChoice('platform', state.platform === btn.dataset.value ? '' : btn.dataset.value, true)));
         $$('#languageChoices .choice-pill').forEach(btn => btn.addEventListener('click', () => setChoice('language', state.language === btn.dataset.value ? '' : btn.dataset.value, true)));
 
-        $$('.image-picker').forEach(tile => {
-          const open = () => openImageModal(tile.dataset.target);
-          tile.addEventListener('click', open);
-          tile.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
-          });
-        });
+        bindImagePickers();
 
         $('#closeModal').addEventListener('click', closeImageModal);
         $('#imageModal').addEventListener('click', event => { if (event.target === $('#imageModal')) closeImageModal(); });
@@ -4744,6 +5229,14 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         $('#randomThemeBtn').addEventListener('click',()=>{const options=showOnlyFavoriteThemes?palettes.filter(p=>themeFavorites().includes(p.id)):palettes;const pool=options.length?options:palettes;const pick=pool[Math.floor(Math.random()*pool.length)];applyPalette(pick.id,true);closeThemePanel();});
         $('#favoriteThemeFilter').addEventListener('click',()=>{showOnlyFavoriteThemes=!showOnlyFavoriteThemes;renderThemePanel();});
         $$('.color-style-btn').forEach(button => button.addEventListener('click', () => applyColorStyle(button.dataset.colorStyle, true)));
+        $('#gameName')?.addEventListener('input', () => {
+          const titleField = $('#impressionTitle');
+          if (!titleField) return;
+          if (isDefaultImpressionTitle(titleField.value)) {
+            normalizeImpressionTitle(true);
+            saveState();
+          }
+        });
         $('#resetBtn').addEventListener('click', resetAll);
         $('#screenshotBtn').addEventListener('click', enterScreenshotMode);
         $('#closePreview').addEventListener('click', closePreview);
