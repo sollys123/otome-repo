@@ -2354,15 +2354,26 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
     .impression-row-index { display: none; }
 
     .impression-text-cell.before,
-    .impression-text-cell.after { background: var(--paper); }
+    .impression-text-cell.after {
+      background: var(--paper);
+      display: flex;
+      align-items: stretch;
+    }
     .impression-text-cell::before { display: none; }
+    .impression-text-shell {
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
     .impression-text {
       position: relative;
       z-index: 1;
       width: 100%;
-      height: 100%;
+      height: auto;
+      flex: 1 1 auto;
       min-height: 0;
-      padding: 12px 15px;
+      padding: 12px 15px 8px;
       border: 0;
       outline: 0;
       resize: none;
@@ -2376,6 +2387,205 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       text-align: left;
     }
     .impression-text::placeholder { color: color-mix(in srgb, var(--muted) 34%, transparent); }
+    .impression-text-shell.media-only {
+      position: relative;
+    }
+    .impression-text-shell.media-only .impression-text {
+      display: none;
+    }
+    .impression-text-shell.media-only .impression-sticker-area {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 100%;
+      align-items: center;
+      align-content: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+    }
+    .impression-text-shell.media-only .impression-sticker-area[data-count="1"] .impression-sticker {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      border-radius: 0;
+      border: 0;
+      background: transparent;
+    }
+    .impression-text-shell.media-only .impression-sticker-area[data-count="1"] .impression-sticker .image-tile img {
+      object-fit: contain;
+      object-position: center;
+    }
+    .impression-text-shell.media-only .impression-sticker-area[data-count]:not([data-count="0"]) .impression-sticker-add {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 3;
+      margin: 0;
+    }
+    .impression-sticker-area {
+      --sticker-s: 58px;
+      --sticker-m: 74px;
+      --sticker-l: 92px;
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px 10px;
+      min-height: 0;
+    }
+    /* 表情包数量越少，单张图片自动越大；不需要为了填满空间硬贴三张。 */
+    .impression-sticker-area[data-count="1"] {
+      --sticker-s: 86px;
+      --sticker-m: 116px;
+      --sticker-l: 142px;
+    }
+    .impression-sticker-area[data-count="2"] {
+      --sticker-s: 72px;
+      --sticker-m: 94px;
+      --sticker-l: 116px;
+    }
+    .impression-sticker-area[data-count="3"] {
+      --sticker-s: 58px;
+      --sticker-m: 74px;
+      --sticker-l: 90px;
+      gap: 6px;
+    }
+    /* 行数较多时自动收紧，避免大图把文字区挤没。 */
+    .impression-rows[data-density="compact"] .impression-sticker-area[data-count="1"] {
+      --sticker-s: 66px;
+      --sticker-m: 88px;
+      --sticker-l: 108px;
+    }
+    .impression-rows[data-density="compact"] .impression-sticker-area[data-count="2"] {
+      --sticker-s: 58px;
+      --sticker-m: 76px;
+      --sticker-l: 92px;
+    }
+    .impression-rows[data-density="compact"] .impression-sticker-area[data-count="3"] {
+      --sticker-s: 48px;
+      --sticker-m: 62px;
+      --sticker-l: 74px;
+    }
+    .impression-rows[data-density="dense"] .impression-sticker-area {
+      gap: 4px;
+      padding: 0 8px 6px;
+    }
+    .impression-rows[data-density="dense"] .impression-sticker-area[data-count="1"] {
+      --sticker-s: 48px;
+      --sticker-m: 62px;
+      --sticker-l: 74px;
+    }
+    .impression-rows[data-density="dense"] .impression-sticker-area[data-count="2"] {
+      --sticker-s: 42px;
+      --sticker-m: 56px;
+      --sticker-l: 66px;
+    }
+    .impression-rows[data-density="dense"] .impression-sticker-area[data-count="3"] {
+      --sticker-s: 38px;
+      --sticker-m: 48px;
+      --sticker-l: 58px;
+    }
+    .impression-sticker-add {
+      appearance: none;
+      border: 1px dashed color-mix(in srgb, var(--primary) 34%, var(--line));
+      background: color-mix(in srgb, var(--primary) 6%, var(--paper));
+      color: var(--primary-strong);
+      border-radius: 10px;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .01em;
+      flex: 0 0 auto;
+    }
+    /* 已经贴图后，把继续添加按钮收成小圆点，不抢占版面。 */
+    .impression-sticker-area[data-count]:not([data-count="0"]) .impression-sticker-add {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 0;
+      align-self: center;
+    }
+    .impression-sticker-area[data-count]:not([data-count="0"]) .impression-sticker-add::before {
+      content: "＋";
+      font-size: 16px;
+      line-height: 1;
+    }
+    .impression-sticker-add:active { transform: translateY(1px); }
+    .impression-sticker {
+      --sticker-height: var(--sticker-m);
+      --sticker-ratio: 1;
+      position: relative;
+      width: calc(var(--sticker-height) * var(--sticker-ratio));
+      max-width: 100%;
+      height: var(--sticker-height);
+      max-height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--line));
+      background: color-mix(in srgb, var(--soft) 14%, var(--paper));
+      box-shadow: none;
+      flex: 0 1 auto;
+      transition: width .16s ease, height .16s ease;
+    }
+    .impression-sticker.size-s { --sticker-height: var(--sticker-s); }
+    .impression-sticker.size-m { --sticker-height: var(--sticker-m); }
+    .impression-sticker.size-l { --sticker-height: var(--sticker-l); }
+    .impression-sticker .image-tile {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .impression-sticker .image-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 50%;
+    }
+    .impression-sticker .image-empty {
+      padding: 6px;
+      background: color-mix(in srgb, var(--soft) 16%, var(--paper));
+      color: var(--muted);
+    }
+    .impression-sticker .image-plus { font-size: 18px; color: var(--primary-strong); }
+    .impression-sticker .image-hint { display: none; }
+    .impression-sticker-toolbar {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      display: flex;
+      gap: 4px;
+      z-index: 2;
+    }
+    .impression-sticker-mini {
+      appearance: none;
+      border: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--paper) 78%, rgba(255,255,255,.86));
+      color: var(--primary-strong);
+      font-size: 10px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+    .impression-sticker-mini.size-badge {
+      width: 20px;
+      font-size: 9px;
+      letter-spacing: .02em;
+    }
     .impression-footer { display: none; }
 
     body[data-color-style="dark"] .impression-row-tools {
@@ -2398,8 +2608,22 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
     }
 
     body.screenshot-mode .impression-repo-page { pointer-events: none; box-shadow: none; }
+    body.screenshot-mode .impression-sticker-add,
+    body.screenshot-mode .impression-sticker-toolbar {
+      display: none !important;
+    }
+    body.screenshot-mode .impression-sticker-area[data-count="0"],
+    body.screenshot-mode .impression-sticker:not(.has-image) {
+      display: none !important;
+    }
     @media print {
       .impression-repo-page { transform: none !important; box-shadow: none; }
+      .impression-sticker-add,
+      .impression-sticker-toolbar,
+      .impression-sticker-area[data-count="0"],
+      .impression-sticker:not(.has-image) {
+        display: none !important;
+      }
     }
     @media (max-width: 700px) {
       .impression-row-tools { order: 4; }
@@ -3341,7 +3565,11 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       let lastSavedAt = Date.now();
       let activeRepoPage = 'full';
       const emptyImages = () => Object.fromEntries(STATIC_IMAGE_TARGET_KEYS.map(target => [target, '']));
-      function defaultImageTransform(target) { return target === 'cover' ? {x:50,y:50,scale:1} : {x:50,y:4,scale:1}; }
+      function defaultImageTransform(target) {
+        if (target === 'cover') return {x:50,y:50,scale:1};
+        if (String(target || '').includes('sticker')) return {x:50,y:50,scale:1};
+        return {x:50,y:4,scale:1};
+      }
       function emptyImageTransforms() { return Object.fromEntries(STATIC_IMAGE_TARGET_KEYS.map(target => [target, defaultImageTransform(target)])); }
       function createImpressionRowId(seed='') {
         const clean = String(seed || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
@@ -3349,9 +3577,37 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         return `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
       }
       function impressionTarget(rowId) { return `impression-${rowId}`; }
+      function createStickerId(seed='') {
+        const clean = String(seed || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+        if (clean) return clean;
+        return `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      }
+      function impressionStickerTarget(rowId, side, stickerId) { return `impression-sticker-${side}-${rowId}-${stickerId}`; }
+      function normalizeStickerItems(items=[], rowId='', side='before', images={}, transforms={}) {
+        const source = Array.isArray(items) ? items.slice(0, 3) : [];
+        const used = new Set();
+        return source.map((raw, index) => {
+          let id = createStickerId(raw?.id || `${side}-${index + 1}`);
+          while (used.has(id)) id = createStickerId(`${id}-${index + 1}`);
+          used.add(id);
+          const target = impressionStickerTarget(rowId, side, id);
+          return {
+            id,
+            size:['s','m','l'].includes(raw?.size) ? raw.size : 'm',
+            image:String(raw?.image ?? images?.[target] ?? ''),
+            transform:normalizeTransform(target, raw?.transform || transforms?.[target])
+          };
+        });
+      }
       function defaultImpressionRows(count=IMPRESSION_DEFAULT_ROWS) {
         return Array.from({length:Math.max(IMPRESSION_MIN_ROWS, Math.min(IMPRESSION_MAX_ROWS, Number(count) || IMPRESSION_DEFAULT_ROWS))}, (_, index) => ({
-          id:`row-${index + 1}`, before:'', after:'', image:'', transform:defaultImageTransform(`impression-row-${index + 1}`)
+          id:`row-${index + 1}`,
+          before:'',
+          after:'',
+          image:'',
+          transform:defaultImageTransform(`impression-row-${index + 1}`),
+          beforeStickers:[],
+          afterStickers:[]
         }));
       }
       let state = {
@@ -3406,7 +3662,9 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
             before:String(raw?.before ?? ''),
             after:String(raw?.after ?? ''),
             image:String(raw?.image ?? images?.[target] ?? ''),
-            transform:normalizeTransform(target, raw?.transform || transforms?.[target])
+            transform:normalizeTransform(target, raw?.transform || transforms?.[target]),
+            beforeStickers:normalizeStickerItems(raw?.beforeStickers, id, 'before', images, transforms),
+            afterStickers:normalizeStickerItems(raw?.afterStickers, id, 'after', images, transforms)
           };
         });
       }
@@ -3427,18 +3685,40 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         return target;
       }
 
+      function registerStickerTarget(rowId, side, sticker, index) {
+        const target = impressionStickerTarget(rowId, side, sticker.id);
+        imageTargets[target] = {
+          img:`impressionStickerImg-${side}-${rowId}-${sticker.id}`,
+          kind:'character',
+          title:`选择${side === 'before' ? 'BEFORE' : 'AFTER'}栏第 ${index + 1} 个表情包`
+        };
+        return target;
+      }
+
       function collectImpressionRows() {
         const host = $('#impressionRows');
         if (!host) return normalizeImpressionRows(state.impressionRows || []);
         const rows = $$('.impression-row', host).map(row => {
           const id = row.dataset.rowId;
           const target = impressionTarget(id);
+          const collectStickers = side => $$('.impression-sticker', row.querySelector(`.impression-text-cell.${side}`)).map(sticker => {
+            const stickerId = sticker.dataset.stickerId;
+            const stickerTarget = impressionStickerTarget(id, side, stickerId);
+            return {
+              id:stickerId,
+              size:sticker.dataset.stickerSize || 'm',
+              image:state.images?.[stickerTarget] || '',
+              transform:normalizeTransform(stickerTarget, state.imageTransforms?.[stickerTarget])
+            };
+          });
           return {
             id,
             before:row.querySelector('.impression-text.before')?.value || '',
             after:row.querySelector('.impression-text.after')?.value || '',
             image:state.images?.[target] || '',
-            transform:normalizeTransform(target, state.imageTransforms?.[target])
+            transform:normalizeTransform(target, state.imageTransforms?.[target]),
+            beforeStickers:collectStickers('before'),
+            afterStickers:collectStickers('after')
           };
         });
         return normalizeImpressionRows(rows, state.images, state.imageTransforms);
@@ -3462,10 +3742,94 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
           textarea.dataset.impressionBound = '1';
           textarea.addEventListener('input', () => {
             autoFitTextArea(textarea);
+            updateImpressionTextCellLayout(textarea.closest('.impression-text-cell'));
             state.impressionRows = collectImpressionRows();
             saveState();
           });
         });
+      }
+
+      function updateImpressionTextCellLayout(cell) {
+        if (!cell) return;
+        const shell = cell.querySelector('.impression-text-shell');
+        const textarea = cell.querySelector('.impression-text');
+        const stickerArea = cell.querySelector('.impression-sticker-area');
+        if (!shell || !textarea || !stickerArea) return;
+        const hasText = Boolean(textarea.value.trim());
+        const stickerCount = Number(stickerArea.dataset.count || 0);
+        shell.classList.toggle('media-only', !hasText && stickerCount > 0);
+      }
+
+      function refreshImpressionTextCellLayouts(root=document) {
+        root.querySelectorAll('.impression-text-cell').forEach(updateImpressionTextCellLayout);
+      }
+
+      function bindImpressionStickerControls(root=document) {
+        root.querySelectorAll('.impression-sticker-add').forEach(button => {
+          if (button.dataset.bound) return;
+          button.dataset.bound = '1';
+          button.addEventListener('click', event => {
+            event.preventDefault();
+            addImpressionSticker(button.dataset.rowId, button.dataset.side);
+          });
+        });
+        root.querySelectorAll('.impression-sticker-remove').forEach(button => {
+          if (button.dataset.bound) return;
+          button.dataset.bound = '1';
+          button.addEventListener('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
+            removeImpressionSticker(button.dataset.rowId, button.dataset.side, button.dataset.stickerId);
+          });
+        });
+        root.querySelectorAll('.impression-sticker-size').forEach(button => {
+          if (button.dataset.bound) return;
+          button.dataset.bound = '1';
+          button.addEventListener('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
+            cycleImpressionStickerSize(button.dataset.rowId, button.dataset.side, button.dataset.stickerId);
+          });
+        });
+      }
+
+      function renderImpressionStickerArea(host, row, side) {
+        if (!host) return;
+        const key = side === 'before' ? 'beforeStickers' : 'afterStickers';
+        const stickers = Array.isArray(row[key]) ? row[key] : [];
+        host.innerHTML = '';
+        host.dataset.count = String(stickers.length);
+        stickers.forEach((sticker, index) => {
+          const target = registerStickerTarget(row.id, side, sticker, index);
+          state.images[target] = sticker.image || '';
+          state.imageTransforms[target] = normalizeTransform(target, sticker.transform);
+          const card = document.createElement('div');
+          card.className = `impression-sticker size-${sticker.size || 'm'}${sticker.image ? ' has-image' : ''}`;
+          card.dataset.rowId = row.id;
+          card.dataset.side = side;
+          card.dataset.stickerId = sticker.id;
+          card.dataset.stickerSize = sticker.size || 'm';
+          card.innerHTML = `
+            <div class="image-tile image-picker" data-target="${target}" tabindex="0" role="button" aria-label="选择表情包图片">
+              <img id="impressionStickerImg-${side}-${row.id}-${sticker.id}" alt="表情包图片">
+              <div class="image-empty"><span class="image-plus">＋</span><span class="image-hint">添加表情包</span></div>
+            </div>
+            <div class="impression-sticker-toolbar">
+              <button type="button" class="impression-sticker-mini size-badge impression-sticker-size" data-row-id="${row.id}" data-side="${side}" data-sticker-id="${sticker.id}" title="切换表情包大小">${(sticker.size || 'm').toUpperCase()}</button>
+              <button type="button" class="impression-sticker-mini impression-sticker-remove" data-row-id="${row.id}" data-side="${side}" data-sticker-id="${sticker.id}" title="删除这个表情包">×</button>
+            </div>`;
+          host.appendChild(card);
+          setImage(target, sticker.image || '', '', false, false, sticker.transform);
+        });
+        if (stickers.length < 3) {
+          const add = document.createElement('button');
+          add.type = 'button';
+          add.className = 'impression-sticker-add';
+          add.dataset.rowId = row.id;
+          add.dataset.side = side;
+          add.textContent = '＋ 表情包';
+          host.appendChild(add);
+        }
       }
 
       function updateImpressionControls() {
@@ -3477,7 +3841,10 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         if ($('#removeImpressionRowBtn')) $('#removeImpressionRowBtn').disabled = count <= IMPRESSION_MIN_ROWS;
         if ($('#addImpressionRowBtn')) $('#addImpressionRowBtn').disabled = count >= IMPRESSION_MAX_ROWS;
         const host = $('#impressionRows');
-        if (host) host.style.setProperty('--impression-row-count', String(Math.max(1, count)));
+        if (host) {
+          host.style.setProperty('--impression-row-count', String(Math.max(1, count)));
+          host.dataset.density = count <= 5 ? 'spacious' : (count <= 7 ? 'compact' : 'dense');
+        }
       }
 
       function renderImpressionRows(rows=state.impressionRows || defaultImpressionRows()) {
@@ -3503,10 +3870,16 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
               </div>
             </div>
             <div class="impression-text-cell before">
-              <textarea class="impression-text before auto-fit-text" data-max-font="30" data-min-font="5" data-line-height="1.38" aria-label="第 ${index + 1} 位角色游玩前印象" placeholder=""></textarea>
+              <div class="impression-text-shell">
+                <textarea class="impression-text before auto-fit-text" data-max-font="30" data-min-font="5" data-line-height="1.38" aria-label="第 ${index + 1} 位角色游玩前印象" placeholder=""></textarea>
+                <div class="impression-sticker-area" data-row-id="${row.id}" data-side="before"></div>
+              </div>
             </div>
             <div class="impression-text-cell after">
-              <textarea class="impression-text after auto-fit-text" data-max-font="30" data-min-font="5" data-line-height="1.38" aria-label="第 ${index + 1} 位角色游玩后印象" placeholder=""></textarea>
+              <div class="impression-text-shell">
+                <textarea class="impression-text after auto-fit-text" data-max-font="30" data-min-font="5" data-line-height="1.38" aria-label="第 ${index + 1} 位角色游玩后印象" placeholder=""></textarea>
+                <div class="impression-sticker-area" data-row-id="${row.id}" data-side="after"></div>
+              </div>
             </div>`;
           item.querySelector('.impression-text.before').value = row.before;
           item.querySelector('.impression-text.after').value = row.after;
@@ -3514,33 +3887,94 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
           state.images[target] = row.image || '';
           state.imageTransforms[target] = normalizeTransform(target, row.transform);
           setImage(target, row.image || '', '', false, false, row.transform);
+          renderImpressionStickerArea(item.querySelector('.impression-sticker-area[data-side="before"]'), row, 'before');
+          renderImpressionStickerArea(item.querySelector('.impression-sticker-area[data-side="after"]'), row, 'after');
         });
         bindImagePickers(host);
         bindImpressionRowInputs(host);
+        bindImpressionStickerControls(host);
+        refreshImpressionTextCellLayouts(host);
         updateImpressionControls();
-        requestAnimationFrame(() => $$('.impression-text', host).forEach(autoFitTextArea));
+        requestAnimationFrame(() => {
+          $$('.impression-text', host).forEach(autoFitTextArea);
+          refreshImpressionTextCellLayouts(host);
+        });
       }
 
       function addImpressionRow() {
         const rows = collectImpressionRows();
         if (rows.length >= IMPRESSION_MAX_ROWS) { showToast(`最多可放 ${IMPRESSION_MAX_ROWS} 位角色`); return; }
-        rows.push({ id:createImpressionRowId(), before:'', after:'', image:'', transform:defaultImageTransform('impression-new') });
+        rows.push({ id:createImpressionRowId(), before:'', after:'', image:'', transform:defaultImageTransform('impression-new'), beforeStickers:[], afterStickers:[] });
         state.impressionRows = rows;
         renderImpressionRows(rows);
         saveState();
         showToast('已增加一行');
       }
 
+      function addImpressionSticker(rowId, side) {
+        const rows = collectImpressionRows();
+        const row = rows.find(item => item.id === rowId);
+        if (!row) return;
+        const key = side === 'before' ? 'beforeStickers' : 'afterStickers';
+        row[key] = Array.isArray(row[key]) ? row[key] : [];
+        if (row[key].length >= 3) { showToast('每格最多添加 3 个表情包'); return; }
+        const sticker = { id:createStickerId(), size:'m', image:'', transform:defaultImageTransform('impression-sticker') };
+        row[key].push(sticker);
+        state.impressionRows = rows;
+        renderImpressionRows(rows);
+        saveState();
+        requestAnimationFrame(() => openImageModal(impressionStickerTarget(rowId, side, sticker.id)));
+      }
+
+      function removeImpressionSticker(rowId, side, stickerId) {
+        const rows = collectImpressionRows();
+        const row = rows.find(item => item.id === rowId);
+        if (!row) return;
+        const key = side === 'before' ? 'beforeStickers' : 'afterStickers';
+        row[key] = (row[key] || []).filter(sticker => sticker.id !== stickerId);
+        const target = impressionStickerTarget(rowId, side, stickerId);
+        if (currentTarget === target) closeImageModal();
+        delete state.images?.[target];
+        delete state.imageTransforms?.[target];
+        delete imageTargets[target];
+        state.impressionRows = rows;
+        renderImpressionRows(rows);
+        saveState();
+      }
+
+      function cycleImpressionStickerSize(rowId, side, stickerId) {
+        const rows = collectImpressionRows();
+        const row = rows.find(item => item.id === rowId);
+        if (!row) return;
+        const key = side === 'before' ? 'beforeStickers' : 'afterStickers';
+        const sticker = (row[key] || []).find(item => item.id === stickerId);
+        if (!sticker) return;
+        const order = ['s', 'm', 'l'];
+        sticker.size = order[(order.indexOf(sticker.size || 'm') + 1) % order.length];
+        state.impressionRows = rows;
+        renderImpressionRows(rows);
+        saveState();
+      }
+
       function removeImpressionRow() {
         const rows = collectImpressionRows();
         if (rows.length <= IMPRESSION_MIN_ROWS) { showToast('至少保留一行'); return; }
         const last = rows[rows.length - 1];
-        if ((last.before.trim() || last.after.trim() || last.image) && !confirm('最后一行已有内容，仍要删除吗？')) return;
+        const hasSticker = [...(last.beforeStickers || []), ...(last.afterStickers || [])].some(item => item.image || item.id);
+        if ((last.before.trim() || last.after.trim() || last.image || hasSticker) && !confirm('最后一行已有内容，仍要删除吗？')) return;
         const target = impressionTarget(last.id);
         closeImageModal();
         delete state.images?.[target];
         delete state.imageTransforms?.[target];
         delete imageTargets[target];
+        ['before', 'after'].forEach(side => {
+          (last[side === 'before' ? 'beforeStickers' : 'afterStickers'] || []).forEach(sticker => {
+            const stickerTarget = impressionStickerTarget(last.id, side, sticker.id);
+            delete state.images?.[stickerTarget];
+            delete state.imageTransforms?.[stickerTarget];
+            delete imageTargets[stickerTarget];
+          });
+        });
         rows.pop();
         state.impressionRows = rows;
         renderImpressionRows(rows);
@@ -3849,6 +4283,14 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
         img.style.transformOrigin = `${transform.x}% ${transform.y}%`;
       }
 
+      function syncStickerImageMetrics(img) {
+        const sticker = img?.closest('.impression-sticker');
+        if (!sticker) return;
+        const ratio = img?.naturalWidth && img?.naturalHeight ? Math.max(0.35, Math.min(4, img.naturalWidth / img.naturalHeight)) : 1;
+        sticker.style.setProperty('--sticker-ratio', String(ratio));
+        sticker.classList.toggle('has-image', Boolean(img?.src));
+      }
+
       function setImage(target, src, name='', persist=true, resetCrop=false, preferredTransform=null) {
         const config = imageTargets[target];
         if (!config) return;
@@ -3870,10 +4312,26 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
             return;
           }
           img.closest('.image-tile').classList.remove('has-image');
+          const sticker = img.closest('.impression-sticker');
+          if (sticker) {
+            sticker.classList.remove('has-image');
+            sticker.style.setProperty('--sticker-ratio', '1');
+          }
         };
-        img.onload = () => { img.closest('.image-tile').classList.toggle('has-image', Boolean(src)); applyImageTransform(target); };
+        img.onload = () => {
+          img.closest('.image-tile').classList.toggle('has-image', Boolean(src));
+          syncStickerImageMetrics(img);
+          applyImageTransform(target);
+        };
         img.src = src || '';
         img.closest('.image-tile').classList.toggle('has-image', Boolean(src));
+        if (!src) {
+          const sticker = img.closest('.impression-sticker');
+          if (sticker) {
+            sticker.classList.remove('has-image');
+            sticker.style.setProperty('--sticker-ratio', '1');
+          }
+        }
         state.images[target] = src || '';
         applyImageTransform(target);
         if (name && config.name) document.getElementById(config.name).value = name;
@@ -4084,6 +4542,16 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
           const target = impressionTarget(row.id);
           result.images[target] = row.image;
           result.imageTransforms[target] = row.transform;
+          (row.beforeStickers || []).forEach(sticker => {
+            const stickerTarget = impressionStickerTarget(row.id, 'before', sticker.id);
+            result.images[stickerTarget] = sticker.image || '';
+            result.imageTransforms[stickerTarget] = normalizeTransform(stickerTarget, sticker.transform);
+          });
+          (row.afterStickers || []).forEach(sticker => {
+            const stickerTarget = impressionStickerTarget(row.id, 'after', sticker.id);
+            result.images[stickerTarget] = sticker.image || '';
+            result.imageTransforms[stickerTarget] = normalizeTransform(stickerTarget, sticker.transform);
+          });
         });
         result.fields = { ...(result.fields || {}) };
         const pageKeys = Object.keys(result.fields).map(key => key.match(/^longRepo(?:Title|PageNumber|Subject|Keywords|Text)-(\d+)$/)?.[1]).filter(Boolean).map(Number);
@@ -4095,7 +4563,14 @@ body.screenshot-mode .long-repo-page { pointer-events:none; box-shadow:none; }
       function makeSnapshot() {
         const impressionRows = collectImpressionRows();
         state.impressionRows = impressionRows;
-        const imageKeys = [...STATIC_IMAGE_TARGET_KEYS, ...impressionRows.map(row => impressionTarget(row.id))];
+        const imageKeys = [
+          ...STATIC_IMAGE_TARGET_KEYS,
+          ...impressionRows.map(row => impressionTarget(row.id)),
+          ...impressionRows.flatMap(row => [
+            ...(row.beforeStickers || []).map(sticker => impressionStickerTarget(row.id, 'before', sticker.id)),
+            ...(row.afterStickers || []).map(sticker => impressionStickerTarget(row.id, 'after', sticker.id))
+          ])
+        ];
         const images = Object.fromEntries(imageKeys.map(target => [target, state.images?.[target] || '']));
         const imageTransforms = Object.fromEntries(imageKeys.map(target => [target, normalizeTransform(target, state.imageTransforms?.[target])]));
         return {
